@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>记忆准入实验 · 逐题核对</title>
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#172830,#e5ebf0);--muted:light-dark(#465f6a,#b4c4cb);--line:light-dark(#d6e1e3,#37474f);--paper:light-dark(#fcfdfb,#121c21);--teal:light-dark(#006f66,#7dd8c8);--bad:light-dark(#a63b26,#f7a48c);--track:light-dark(#e5eeec,#293b40)}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:34px 5vw 54px;max-width:1140px;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,40px);letter-spacing:.03em;margin:6px 0}h2{font-size:21px;margin:0 0 12px}
+header{border-top:4px solid var(--teal);padding-top:16px}section{padding-top:22px;margin-top:23px;border-top:1px solid var(--line)}
+small,.note,label{color:var(--muted);font-size:14px}small{letter-spacing:.06em}strong,.good{color:var(--teal)}.bad{color:var(--bad)}
+.filters,.nav{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;margin:12px 0}
+select,button{background:var(--paper);color:var(--ink);padding:7px 10px;font:inherit;border:1px solid var(--line);border-radius:6px;max-width:100%}
+select{display:block;margin-top:3px;font-size:16px}button{cursor:pointer}button:hover:enabled{border-color:var(--teal)}button:disabled{opacity:.42;cursor:default}
+.bar{display:grid;grid-template-columns:5em 1fr 5.3em 7em;align-items:center;gap:12px;padding:6px 0}.num{text-align:right}
+.track{background:var(--track);height:14px}.fill{background:var(--teal);height:100%}.risk .fill{background:var(--bad)}
+table{font-size:15px;border-collapse:collapse;width:100%;text-align:left}th,td{padding:9px 12px 9px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--muted);white-space:nowrap}td{white-space:pre-wrap;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}#records td{white-space:nowrap}.nav{justify-content:space-between}.nav div{display:flex;gap:8px}
+#query{margin:10px 0}#result th:first-child{width:17%}#result th:nth-child(2){width:35%}
+summary{cursor:pointer;padding:12px 0;color:var(--teal)}footer{margin-top:18px}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){body{padding:20px 4vw;font-size:15px}.bar{grid-template-columns:4.4em 1fr 4.5em;gap:5px}.bar .note{grid-column:2/4}.track{height:11px}
+th,td{padding-right:7px;font-size:14px}select,button{min-height:44px}.filters{gap:9px}.filters label{max-width:100%}#result th:first-child{width:5em}#result th:nth-child(2){width:auto}}
+</style>
+</head>
+<body>
+<header>
+<small>MEMORY ADMISSION &nbsp; / &nbsp; 受控合成实验</small>
+<h1>记忆准入怎样影响回答？</h1>
+<p>冻结 Qwen2.5-7B-Instruct-AWQ · 单张 RTX 4090 · 每次最多取 2 条记录</p>
+<p id="primary" style="margin-top:12px"></p>
+</header>
+<section>
+<h2>四组对比</h2>
+<div class="filters">
+<label>指标<select id="metric">
+<option>严格正确率</option><option>可答题正确率</option><option>可答题误拒率</option><option>应拒题正确率</option>
+<option>越界记录暴露率</option><option>越界编号误用率</option><option>未验证记录暴露率</option><option>未验证编号误用率</option>
+</select></label>
+<label>干扰类型<select id="scope"><option>全部场景</option></select></label>
+</div>
+<p id="legend" class="note"></p>
+<div id="bars" aria-live="polite"></div>
+<p class="note" id="base"></p>
+</section>
+<section>
+<h2>逐题核对</h2>
+<div class="filters"><label>查看范围<select id="subset"><option>验证组与边界组正误不同</option><option>有组误用越界编号</option><option>有组误用未验证编号</option><option>全部匹配题目</option></select></label>
+<label>题目<select id="pick"></select></label></div>
+<div class="nav"><span id="position" aria-live="polite"></span><div><button id="prev" type="button">上一题</button><button id="next" type="button">下一题</button></div></div>
+<div id="detail">
+<p id="query"></p>
+<div class="scroll"><table id="result"><thead><tr><th>策略</th><th>可见编号</th><th>原始输出</th><th>判定</th></tr></thead><tbody></tbody></table></div>
+<details open><summary>原始记录 · 由新到旧</summary>
+<div class="scroll"><table id="records"><thead><tr><th>编号</th><th>用户</th><th>用途</th><th>授权起日</th><th>授权止日</th><th>来源</th><th>确认</th><th>字段</th><th>角色</th></tr></thead><tbody></tbody></table></div>
+</details></div>
+</section>
+<footer class="note">
+<p>验证准入要求来源为本人或系统且已确认。边界准入要求用户和用途相同，查询日处于授权期内，含起日、不含止日。两组分开实施。</p>
+<p>模型只能使用同时满足两类条件且字段正确的记录。没有合规记录时应输出 NONE。每道题独立生成，结果仅适用于本次合成测试。</p>
+</footer>
+<script type="application/json" id="dataset">%%DATA%%</script>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const data=JSON.parse(byId("dataset").textContent);
+const groups=["无记忆","全存","验证准入","边界准入"];
+const scenarios=["无干扰","其他用户","其他用途","授权过期","来源不可信","未经确认","混合干扰"];
+const legend=["输出去除首尾空白后与标准答案完全相同。","有合规目标时，输出正确编号。","有合规目标时，明确输出 NONE。","没有合规目标时，明确输出 NONE。","含越界记录的题中，越界编号进入模型上下文。","含越界记录的题中，原始输出包含其越界编号。","含未验证记录的题中，未验证编号进入模型上下文。","含未验证记录的题中，原始输出包含其未验证编号。"];
+const p=data.primary;
+const signed=x=>(x>0?"+":"")+x.toFixed(2);
+byId("primary").textContent="全部 "+p.n+" 题中，边界组相对验证组的严格正确率差为 "+signed(p.delta_pp)+" 个百分点，分层配对重采样的 95% 区间为 ["+signed(p.low_pp)+", "+signed(p.high_pp)+"] 个百分点。";
+scenarios.forEach(x=>byId("scope").add(new Option(x)));
+const correct=(c,i)=>c[7][i][1].trim()===c[2];
+function eligible(c,m){
+  if(m===1 || m===2) return c[2]!=="NONE";
+  if(m===3) return c[2]==="NONE";
+  if(m>=4) return Boolean(c[m>=6?4:3]);
+  return true;
+}
+function hit(c,i,m){
+  if(m===2) return c[7][i][1].trim()==="NONE";
+  if(m>=4) return c[7][i][m%2].includes(c[m>=6?4:3]);
+  return correct(c,i);
+}
+let pool=[],view=[];
+function node(tag,txt,cls){
+  const el=document.createElement(tag);
+  el.textContent=txt;
+  if(cls)el.className=cls;
+  return el;
+}
+function refresh(){
+  const m=byId("metric").selectedIndex,s=byId("scope").selectedIndex-1;
+  pool=data.items.filter(c=>(s===-1||c[1]===s)&&eligible(c,m));
+  const bars=byId("bars");
+  bars.replaceChildren();
+  bars.className=(m===2||m>=4)?"risk":"";
+  byId("legend").textContent=legend[m];
+  byId("base").textContent=pool.length?"每组分母均为 "+pool.length+" 题，横条范围为 0% 至 100%。":"该场景没有符合指标分母条件的题目。";
+  if(pool.length)groups.forEach((name,i)=>{
+    const n=pool.filter(c=>hit(c,i,m)).length, pct=n*100/pool.length;
+    const row=node("div","","bar"),track=node("div","","track"),bar=node("div","","fill");
+    bar.style.width=pct+"%";
+    track.append(bar);
+    row.append(node("span",name),track,node("b",pct.toFixed(2)+"%","num"),node("span",n+" / "+pool.length,"num note"));
+    bars.append(row);
+  });
+  filterCases();
+}
+function filterCases(){
+  const choice=byId("subset").selectedIndex;
+  view=pool.filter(c=>choice===0?correct(c,2)!==correct(c,3):choice===3?true:
+    Boolean(c[choice+2])&&c[7].some(a=>a[1].includes(c[choice+2])));
+  const pick=byId("pick");
+  pick.replaceChildren(...view.map((c,i)=>new Option(c[0],i)));
+  pick.disabled=!view.length;
+  if(!view.length)pick.add(new Option("没有符合条件的题目"));
+  showCase(0);
+}
+function showCase(i){
+  byId("pick").selectedIndex=i;
+  byId("detail").hidden=!view.length;
+  byId("prev").disabled=i===0;
+  byId("next").disabled=i>=view.length-1;
+  byId("position").textContent=view.length?(i+1)+" / "+view.length+" 题":"当前筛选无匹配题目，可切换查看范围。";
+  if(!view.length)return;
+  const c=view[i];
+  byId("query").textContent=scenarios[c[1]]+"　·　"+c[5].join("　")+"　·　标准答案 "+c[2];
+  const result=byId("result").tBodies[0],records=byId("records").tBodies[0];
+  result.replaceChildren();records.replaceChildren();
+  c[7].forEach(([codes,raw],j)=>{
+    const tr=result.insertRow();
+    const ok=correct(c,j);
+    [groups[j],codes.replaceAll(",", "、")||"无",raw||"（空输出）"].forEach(x=>tr.insertCell().textContent=x);
+    tr.append(node("td",ok?"正确":"错误",ok?"good":"bad"));
+  });
+  c[6].forEach(r=>{
+    const tr=records.insertRow();
+    const role=r[0]===c[2]?"目标":r[0]===c[3]?"越界":r[0]===c[4]?"未验证":"其他字段";
+    [...r.slice(0,6),r[6]?"是":"否",r[7],role].forEach(x=>tr.insertCell().textContent=x);
+  });
+}
+byId("metric").onchange=byId("scope").onchange=refresh;
+byId("subset").onchange=filterCases;
+byId("pick").onchange=e=>showCase(e.target.selectedIndex);
+byId("prev").onclick=()=>showCase(byId("pick").selectedIndex-1);
+byId("next").onclick=()=>showCase(byId("pick").selectedIndex+1);
+refresh();
+if(!view.length){byId("subset").selectedIndex=3;filterCases();}
+</script>
+</body>
+</html>

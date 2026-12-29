@@ -7,6 +7,7 @@
 ```sh
 python -m unittest -v
 python summarize.py evidence --out runs/replay
+python viewer.py evidence runs/replay/explorer.html
 ```
 
 复算会先核对模型文件清单、实验代码、两套合成样本和原始回答的 SHA-256，再独立重选开发集提示，核验所有应有的输入及其数量。可用以下命令比较结果。
@@ -23,6 +24,7 @@ git diff --no-index -- results.tsv runs/replay/results.tsv
 | sensitivity.tsv | 检索上限 K 分别为 1、2、3 时的全部结果 |
 | search.tsv | 开发集两次试验的正确数和保留决定 |
 | predictions.tsv | K 为 2 时逐题原始回答、展示的编号、真值及各项指标 |
+| explorer.html | 可直接离线打开，按指标、场景和两组正误分歧查看原始记录与回答 |
 | evidence/manifest.json | 运行环境、配置、输入输出校验值与选择记录 |
 | evidence/responses.jsonl.gz | 每个唯一对话的原始回复、输出 token、结束状态及输入长度 |
 
@@ -60,3 +62,4 @@ python summarize.py runs/fresh --out runs/fresh/tables
 - [infer.py](infer.py) 负责权重核对、单卡推理、开发集选择和回复记录。
 - [evaluate.py](evaluate.py) 对每个样本匹配输入输出并计算指标。
 - [summarize.py](summarize.py) 执行完整性检查、分层配对重采样及制表。
+- [viewer.py](viewer.py) 结合 [页面模板](viewer.template.html) 和原始回复生成离线核对页。
