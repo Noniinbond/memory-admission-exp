@@ -1,0 +1,26 @@
+test_balance_and_labels (test_experiment.AdmissionTests.test_balance_and_labels) ... ok
+test_bootstrap_matched_and_missing_pairs (test_experiment.AdmissionTests.test_bootstrap_matched_and_missing_pairs) ... ok
+test_cache_and_input_order (test_experiment.AdmissionTests.test_cache_and_input_order) ... Generated 3/3 new prompts
+ok
+test_exact_scoring_counts_leak_even_when_invalid (test_experiment.AdmissionTests.test_exact_scoring_counts_leak_even_when_invalid) ... ok
+test_hidden_data_not_in_prompt (test_experiment.AdmissionTests.test_hidden_data_not_in_prompt) ... ok
+test_inclusive_start_exclusive_end (test_experiment.AdmissionTests.test_inclusive_start_exclusive_end) ... ok
+test_orthogonal_gates_and_top_k (test_experiment.AdmissionTests.test_orthogonal_gates_and_top_k) ... ok
+test_replay_and_corrupt_run (test_experiment.AdmissionTests.test_replay_and_corrupt_run) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.534s
+
+OK
+hash a1888a18688913ad2773b7bc7b14f7d05ff3e8ecd3ff343eeeb4ce31da3169e3
+dev 552cecf81d2c4d9405cbcf369c7e282375bf1c4a19f0b71a770fae19a6834e93
+test 78fcfc6a8d73790ac4f104b57b65748aefba9bbb12af4ddf2872070a7473412a
+config.json: 成功
+configuration.json: 成功
+generation_config.json: 成功
+merges.txt: 成功
+model-00002-of-00002.safetensors: 成功
+model.safetensors.index.json: 成功
+tokenizer.json: 成功
+tokenizer_config.json: 成功
+vocab.json: 成功

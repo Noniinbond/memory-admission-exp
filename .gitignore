@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 runs/
 *.log
+!evidence/preflight.log
+!evidence/inference.log
+!evidence/repeat/inference.log

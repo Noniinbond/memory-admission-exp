@@ -1,11 +1,13 @@
 """Offline checks of the published run, separate from the synthetic unit fixtures."""
 
 import csv
+import gzip
 import tempfile
 import unittest
 from pathlib import Path
 
 from admission import POLICIES, dataset
+from audit import audit, check_files
 from summarize import tables
 from viewer import render
 
@@ -13,6 +15,16 @@ ROOT = Path(__file__).resolve().parent
 
 
 class PublishedRunTests(unittest.TestCase):
+    def test_repeat_and_reconstructed_inputs(self):
+        check_files()
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp)
+            audit(ROOT / "evidence", ROOT / "evidence/repeat", ROOT / "predictions.tsv",
+                  out / "matched.tsv", out / "inputs.jsonl.gz")
+            self.assertTrue((out / "matched.tsv").read_bytes() == (ROOT / "matched.tsv").read_bytes())
+            with gzip.open(out / "inputs.jsonl.gz") as a, gzip.open(ROOT / "evidence/inputs.jsonl.gz") as b:
+                self.assertTrue(a.read() == b.read())
+
     def test_rebuild_deliverables(self):
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp)
