@@ -21,6 +21,7 @@ th{font-weight:500;color:var(--muted);white-space:nowrap}td{white-space:pre-wrap
 .scroll{overflow-x:auto}#records td{white-space:nowrap}.nav{justify-content:space-between}.nav div{display:flex;gap:8px}
 #query{margin:10px 0}#result th:first-child{width:17%}#result th:nth-child(2){width:35%}
 summary{cursor:pointer;padding:12px 0;color:var(--teal)}footer{margin-top:18px}code{font-size:14px;overflow-wrap:anywhere}
+a{color:var(--teal);text-underline-offset:.2em}#cases{scroll-margin-top:10px}.examples{display:flex;gap:6px 20px;flex-wrap:wrap}
 @media(max-width:600px){body{padding:20px 4vw;font-size:15px}.bar{grid-template-columns:4.4em 1fr 4.5em;gap:5px}.bar .note{grid-column:2/4}.track{height:11px}
 th,td{padding-right:7px;font-size:14px}select,button{min-height:44px}.filters{gap:9px}.filters label{max-width:100%}#result th:first-child{width:5em}#result th:nth-child(2){width:auto}}
 </style>
@@ -45,8 +46,12 @@ th,td{padding-right:7px;font-size:14px}select,button{min-height:44px}.filters{ga
 <div id="bars" aria-live="polite"></div>
 <p class="note" id="base"></p>
 </section>
-<section>
+<section id="cases">
 <h2>逐题核对</h2>
+<p class="examples note">查看报告中的例子
+<a href="#2063-expired-1-031">授权过期</a>
+<a href="#2063-source-1-007">第三方转述</a>
+<a href="#2063-mixed-1-015">两条干扰挤出目标</a></p>
 <div class="filters"><label>查看范围<select id="subset"><option>验证组与边界组正误不同</option><option>有组误用越界编号</option><option>有组误用未验证编号</option><option>全部匹配题目</option></select></label>
 <label>题目<select id="pick"></select></label></div>
 <div class="nav"><span id="position" aria-live="polite"></span><div><button id="prev" type="button">上一题</button><button id="next" type="button">下一题</button></div></div>
@@ -128,7 +133,7 @@ function showCase(i){
   byId("position").textContent=view.length?(i+1)+" / "+view.length+" 题":"当前筛选无匹配题目，可切换查看范围。";
   if(!view.length)return;
   const c=view[i];
-  byId("query").textContent=scenarios[c[1]]+"　·　"+c[5].join("　")+"　·　标准答案 "+c[2];
+  byId("query").textContent=scenarios[c[1]]+"　·　用户 "+c[5][0]+"　·　用途 "+c[5][1]+"　·　查询日 "+c[5][2]+"　·　字段 "+c[5][3]+"　·　标准答案 "+c[2];
   const result=byId("result").tBodies[0],records=byId("records").tBodies[0];
   result.replaceChildren();records.replaceChildren();
   c[7].forEach(([codes,raw],j)=>{
@@ -148,8 +153,24 @@ byId("subset").onchange=filterCases;
 byId("pick").onchange=e=>showCase(e.target.selectedIndex);
 byId("prev").onclick=()=>showCase(byId("pick").selectedIndex-1);
 byId("next").onclick=()=>showCase(byId("pick").selectedIndex+1);
+function openLinkedCase(){
+  const id=location.hash.slice(1);
+  const item=data.items.find(c=>c[0]===id);
+  if(!item)return;
+  byId("metric").selectedIndex=0;
+  byId("scope").selectedIndex=item[1]+1;
+  byId("subset").selectedIndex=3;
+  refresh();
+  showCase(view.indexOf(item));
+  byId("cases").scrollIntoView();
+}
+window.addEventListener("hashchange",openLinkedCase);
+document.querySelectorAll(".examples a").forEach(link=>link.addEventListener("click",()=>{
+  if(link.hash===location.hash)openLinkedCase();
+}));
 refresh();
 if(!view.length){byId("subset").selectedIndex=3;filterCases();}
+openLinkedCase();
 </script>
 </body>
 </html>

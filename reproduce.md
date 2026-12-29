@@ -10,7 +10,7 @@ python summarize.py evidence --out runs/replay
 python viewer.py evidence runs/replay/explorer.html
 ```
 
-复算会先核对模型文件清单、实验代码、两套合成样本和原始回答的 SHA-256，再独立重选开发集提示，核验所有应有的输入及其数量。可用以下命令比较结果。
+单元测试包括对归档的检查，重新生成七张表和离线页，逐字节比较。复算会先核对模型文件清单、实验代码、两套合成样本和原始回答的 SHA-256，再独立重选开发集提示，核验所有应有的输入及其数量。离线复算仅核对权重清单，从权重重跑时才会校验实际模型文件。可用以下命令单独比较主结果。
 
 ```sh
 git diff --no-index -- results.tsv runs/replay/results.tsv
@@ -27,6 +27,8 @@ git diff --no-index -- results.tsv runs/replay/results.tsv
 | explorer.html | 可直接离线打开，按指标、场景和两组正误分歧查看原始记录与回答 |
 | evidence/manifest.json | 运行环境、配置、输入输出校验值与选择记录 |
 | evidence/responses.jsonl.gz | 每个唯一对话的原始回复、输出 token、结束状态及输入长度 |
+
+用 UTF-8 和制表符分隔读取表格。部分原始回复包含换行，`predictions.tsv` 的相应字段已用双引号包裹。请使用 `csv.DictReader(file, delimiter="\t")` 等支持引号和多行字段的方式读取。
 
 逐题查看某次请求的原始记录、发给模型的消息和原始回复，可将下面的序号改成想查看的题目。
 

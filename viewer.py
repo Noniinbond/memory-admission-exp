@@ -26,7 +26,7 @@ def render(evidence, target):
     data = dict(items=items, primary=primary, prompt=prompt, policies=POLICIES)
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     template = Path(__file__).with_name("viewer.template.html").read_text(encoding="utf8")
-    target.write_text(template.replace("%%DATA%%", payload), encoding="utf8")
+    target.write_text(template.replace("%%DATA%%", payload), encoding="utf8", newline="\n")
 
 
 if __name__ == "__main__":
