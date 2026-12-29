@@ -1,0 +1,53 @@
+INFO 12-29 16:24:10 [__init__.py:239] Automatically detected platform cuda.
+Checkpoint verified
+Controls {"cuda": "12.4", "data_sha256": {"A": "78fcfc6a8d73790ac4f104b57b65748aefba9bbb12af4ddf2872070a7473412a", "B": "e8024f9cebff21588ee192e0048881a5fcc1af94a62b47dd741bb991f39f364a"}, "decode": {"max_tokens": 16, "seed": 123, "temperature": 0.0, "top_p": 1.0}, "device_count": 1, "engine": {"dtype": "float16", "enable_prefix_caching": false, "enforce_eager": true, "generation_config": "vllm", "gpu_memory_utilization": 0.68, "max_model_len": 1024, "max_num_seqs": 128, "seed": 123, "tensor_parallel_size": 1}, "gpu": "NVIDIA GeForce RTX 4090", "hashes": {"config.json": "ec0c1f5f875ad8bc1f78c5140c22dbdde1b55478442ad358e7a4d9ecf947a327", "configuration.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "generation_config.json": "9df8ac8558514924f3481a609f1e5590ab4416efc600b12ad805155d79581c59", "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3", "model-00001-of-00002.safetensors": "4ad6e70f93823a9228931615e04b5e9293854c236fb4bd5f85e27f3b600605ad", "model-00002-of-00002.safetensors": "920a8cc9d3c81668f18014a69bb041ab8bab22a31640a713f90f5e7580e2f126", "model.safetensors.index.json": "559b6859f37625080bf49eea80806ecc2f859a13b316b7fae2ff4432b6308e36", "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539", "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583", "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"}, "k": 2, "model": "Qwen/Qwen2.5-7B-Instruct-AWQ", "selected": "checklist", "shuffle": {"A": 71021, "B": 71023}, "source_sha256": "f960f548b310e5716bfd1768884103cd2471a52caed28d8a8e1407255777be83", "start_utc": "2026-12-29T08:24:13.533996+00:00", "torch": "2.6.0+cu124", "transformers": "4.51.3", "visible_devices": "1", "vllm": "0.8.5"}
+INFO 12-29 16:24:16 [config.py:717] This model supports multiple tasks: {'generate', 'embed', 'score', 'reward', 'classify'}. Defaulting to 'generate'.
+INFO 12-29 16:24:17 [awq_marlin.py:113] The model is convertible to awq_marlin during runtime. Using awq_marlin kernel.
+INFO 12-29 16:24:17 [config.py:2003] Chunked prefill is enabled with max_num_batched_tokens=8192.
+WARNING 12-29 16:24:17 [cuda.py:93] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+WARNING 12-29 16:24:17 [utils.py:2382] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/getting_started/troubleshooting.html#python-multiprocessing for more information. Reason: CUDA is initialized
+INFO 12-29 16:24:18 [__init__.py:239] Automatically detected platform cuda.
+INFO 12-29 16:24:19 [core.py:58] Initializing a V1 LLM engine (v0.8.5) with config: model='/data1/zhangjundong/models/Qwen2.5-7B-Instruct-AWQ', speculative_config=None, tokenizer='/data1/zhangjundong/models/Qwen2.5-7B-Instruct-AWQ', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=1024, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=awq_marlin, enforce_eager=True, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='auto', reasoning_backend=None), observability_config=ObservabilityConfig(show_hidden_metrics=False, otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=123, served_model_name=/data1/zhangjundong/models/Qwen2.5-7B-Instruct-AWQ, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=False, chunked_prefill_enabled=True, use_async_output_proc=False, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"splitting_ops":[],"compile_sizes":[],"cudagraph_capture_sizes":[],"max_capture_size":0}
+WARNING 12-29 16:24:19 [utils.py:2522] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x7a8659517c20>
+INFO 12-29 16:24:20 [parallel_state.py:1004] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0
+INFO 12-29 16:24:20 [cuda.py:221] Using Flash Attention backend on V1 engine.
+WARNING 12-29 16:24:20 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+INFO 12-29 16:24:20 [gpu_model_runner.py:1329] Starting to load model /data1/zhangjundong/models/Qwen2.5-7B-Instruct-AWQ...
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:00<00:00,  3.97it/s]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:00<00:00,  1.98it/s]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:00<00:00,  2.14it/s]
+
+INFO 12-29 16:24:21 [loader.py:458] Loading weights took 0.97 seconds
+INFO 12-29 16:24:21 [gpu_model_runner.py:1347] Model loading took 5.2049 GiB and 1.262925 seconds
+INFO 12-29 16:24:22 [kv_cache_utils.py:634] GPU KV cache size: 169,712 tokens
+INFO 12-29 16:24:22 [kv_cache_utils.py:637] Maximum concurrency for 1,024 tokens per request: 165.73x
+INFO 12-29 16:24:22 [core.py:159] init engine (profile, create kv cache, warmup model) took 1.03 seconds
+INFO 12-29 16:24:22 [core_client.py:439] Core engine process 0 ready.
+A individual requests completed 512
+A individual requests completed 1024
+A individual requests completed 1536
+A individual requests completed 2048
+A individual requests completed 2560
+A individual requests completed 3072
+A individual requests completed 3584
+A individual requests completed 4096
+A individual requests completed 4608
+A individual requests completed 5120
+A individual requests completed 5376
+B individual requests completed 512
+B individual requests completed 1024
+B individual requests completed 1536
+B individual requests completed 2048
+B individual requests completed 2560
+B individual requests completed 3072
+B individual requests completed 3584
+B individual requests completed 4096
+B individual requests completed 4608
+B individual requests completed 5120
+B individual requests completed 5632
+B individual requests completed 6144
+B individual requests completed 6656
+B individual requests completed 6720
+Complete {'A': 5376, 'B': 6720} 236.9
+[rank0]:[W1229 16:28:10.152486593 ProcessGroupNCCL.cpp:1496] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())

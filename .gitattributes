@@ -8,3 +8,7 @@ evidence/**/*.json text eol=lf
 evidence/SHA256SUMS text eol=lf
 *.py text eol=lf
 model.sha256 text eol=lf
+joint/evidence/*.log -text
+joint/evidence/*.json text eol=lf
+joint/evidence/SHA256SUMS text eol=lf
+joint/protocol.md text eol=lf

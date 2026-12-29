@@ -1,5 +1,13 @@
 # Memory Admission Experiment
 
+## 补充实验 · 联合准入
+
+在 1,344 道新题上，联合组答对 1,337 题，比边界组多答对 24 题。直接读取唯一合规记录的规则答对全部题。原四组另做逐次生成复跑，5,376 个回答中有 1 个与原实验不同。
+
+[补充报告](joint/report.md) · [五组结果](joint/results.tsv) · [逐题查看](joint/explorer.html) · [原四组复跑](joint/replication.tsv) · [复跑命令及原始证据](joint/reproduce.md)
+
+## 原四组实验
+
 在单张 RTX 4090 上使用冻结的 Qwen2.5-7B-Instruct-AWQ，对同一批合成请求比较无记忆、全存、验证准入和边界准入。
 
 [实验报告](report.md) · [四组结果](results.tsv) · [逐题查看](explorer.html) · [实验方案](protocol.md) · [复现步骤](reproduce.md)

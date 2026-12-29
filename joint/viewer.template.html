@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>联合准入 · 五组逐题核对</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#fafbf8,#111b20);--ink:light-dark(#192c33,#e4edf1);--secondary:light-dark(#49636c,#abc0c8);--line:light-dark(#d7e0df,#324750);--wash:light-dark(#e7f2ee,#203938);--good:light-dark(#006456,#84d8bf);--bad:light-dark(#b0391c,#ffa28b)}
+*{box-sizing:border-box}body{margin:auto;padding:32px 4vw 60px;max-width:1100px;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{border-top:4px solid var(--good);padding:18px 0}h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,38px);margin:4px 0}h2{font-size:19px;margin:16px 0 8px}
+small,label,footer,.note,th{color:var(--secondary);font-size:14px}section{border-top:1px solid var(--line);margin-top:16px}small{letter-spacing:.08em}
+.filters,nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}nav{justify-content:space-between;margin:12px 0}
+select,button{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:16px system-ui;padding:8px;min-height:42px;max-width:100%}select{display:block;margin-top:4px}label{max-width:100%}button:enabled{cursor:pointer}button:enabled:hover{border-color:var(--good)}button:disabled{opacity:.48}
+#summary{margin:16px 0 8px}#summary b,.yes{color:var(--good)}.no{color:var(--bad)}
+.bar{display:grid;grid-template-columns:5em 1fr 5em 7em;gap:12px;align-items:center;padding:5px 0;text-align:right}
+.bar span:first-child{text-align:left}.track{height:12px;background:var(--line)}.fill{height:100%;background:var(--secondary)}.focus .fill{background:var(--good)}.focus{color:var(--good)}
+.scroll{overflow-x:auto}table{font-size:15px;border-collapse:collapse;text-align:left;width:100%}th,td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top;white-space:nowrap}th{font-weight:500}#output td:nth-child(3){white-space:pre-wrap;overflow-wrap:anywhere;min-width:8em}#output tr:last-child{background:var(--wash)}#query{margin:8px 0}
+footer{margin-top:20px}#verdict{font-weight:500}#inspect{scroll-margin-top:18px}
+@media(max-width:600px){body{padding-top:16px;font-size:15px}.bar{grid-template-columns:4.5em 1fr 4em 5.7em;gap:5px}.bar .note{font-size:12px}.filters{gap:10px}th,td{padding:6px 5px}button,select{min-height:44px}}
+</style>
+</head>
+<body>
+<header>
+<small>记忆准入实验　/　B 批新题</small>
+<h1>联合准入改变了哪些回答？</h1>
+<p>冻结 Qwen2.5-7B-Instruct-AWQ · 每次最多取两条记录 · 五组分别生成</p>
+</header>
+<div class="filters">
+<label>干扰类型<select id="scene"><option>全部场景</option></select></label>
+<label>目标记录<select id="answer"><option>全部题目</option><option>有合规记录</option><option>无合规记录</option></select></label>
+</div>
+<p id="summary" aria-live="polite"></p>
+<div id="bars"></div>
+<p class="note">横条表示所选范围内的严格正确率，满格为 100%。改对和改错均以边界组为参照。</p>
+<section id="inspect">
+<h2>逐题核对</h2>
+<div class="filters">
+<label>查看范围<select id="subset"><option>联合组改对</option><option>联合组改错</option><option>两组都错</option><option>边界组输出未验证编号</option><option>边界组误拒</option><option>全部题目</option></select></label>
+<label>题号<select id="pick"></select></label>
+</div>
+<nav><span id="position" aria-live="polite"></span><div><button id="prev">上一题</button> <button id="next">下一题</button></div></nav>
+<div id="detail">
+<p id="query"></p><p id="verdict"></p>
+<div class="scroll"><table><thead><tr><th>策略</th><th>可见编号</th><th>原始回答</th><th>判定</th><th>请求 ID</th></tr></thead><tbody id="output"></tbody></table></div>
+<h2>候选记录 · 从新到旧</h2>
+<div class="scroll"><table><thead><tr><th>编号</th><th>角色</th><th>用户</th><th>用途</th><th>起日</th><th>止日</th><th>来源</th><th>确认</th><th>字段</th></tr></thead><tbody id="records"></tbody></table></div>
+</div>
+</section>
+<footer>边界组核对用户、用途和授权期，含起日、不含止日。验证组要求来源是本人或系统且已确认。联合组同时执行两项检查。五组均按字段匹配。每题最多一条合规记录，找不到时应回答 NONE。原始回答去除首尾空白后须与标准答案完全相同。</footer>
+<script type="application/json" id="dataset">%%CASES%%</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const cases=JSON.parse(el("dataset").textContent);
+const policies=["无记忆","全存","验证准入","边界准入","联合准入"];
+const scenes=["无干扰","其他用户","其他用途","授权过期","第三方转述","未经确认","混合干扰"];
+scenes.forEach(s=>el("scene").add(new Option(s)));
+const ok=(c,i)=>c.answers[i][1].trim()===c.gold;
+const fixed=c=>!ok(c,3)&&ok(c,4), worse=c=>ok(c,3)&&!ok(c,4);
+const subsets=[fixed,worse,c=>!ok(c,3)&&!ok(c,4),c=>c.unverified&&c.answers[3][1].includes(c.unverified),
+  c=>c.gold!=="NONE"&&c.answers[3][1].trim()==="NONE",()=>true];
+let pool=[],view=[];
+function node(tag,text,cls=""){
+  const n=document.createElement(tag);n.textContent=text;n.className=cls;return n;
+}
+function refresh(){
+  const scene=el("scene").selectedIndex-1, answer=el("answer").selectedIndex;
+  pool=cases.filter(c=>(scene<0||c.s===scene)&&(!answer||(c.gold!=="NONE")===(answer===1)));
+  const gain=pool.filter(fixed).length,loss=pool.filter(worse).length;
+  el("summary").replaceChildren("共 "+pool.length+" 题，联合组",node("b","改对 "+gain+" 题"),"、改错 "+loss+" 题。");
+  el("bars").replaceChildren();
+  policies.forEach((p,i)=>{
+    const n=pool.filter(c=>ok(c,i)).length,pct=100*n/pool.length;
+    const bar=node("div","",i===4?"bar focus":"bar"),track=node("div","","track"),fill=node("div","","fill");
+    fill.style.width=pct+"%";track.append(fill);
+    bar.append(node("span",p),track,node("b",pct.toFixed(2)+"%"),node("span",n+" / "+pool.length,"note"));
+    el("bars").append(bar);
+  });
+  filter();
+}
+function filter(){
+  view=pool.filter(subsets[el("subset").selectedIndex]);
+  const pick=el("pick");
+  pick.replaceChildren(...view.map(c=>new Option(c.id)));
+  if(!view.length)pick.add(new Option("没有匹配题目"));
+  pick.disabled=!view.length; show(0);
+}
+function show(i){
+  el("pick").selectedIndex=i;
+  el("detail").hidden=!view.length;
+  el("prev").disabled=i===0;el("next").disabled=i>=view.length-1;
+  el("position").textContent=view.length?(i+1)+" / "+view.length+" 题":"此范围内没有符合条件的题。";
+  if(!view.length)return;
+  const c=view[i];
+  el("query").textContent=[scenes[c.s],...c.q,"标准答案 "+c.gold].join("　·　");
+  el("verdict").textContent=fixed(c)?"联合组改对":worse(c)?"联合组改错":ok(c,4)?"边界组和联合组都正确":"边界组和联合组都答错";
+  el("output").replaceChildren();el("records").replaceChildren();
+  c.answers.forEach(([shown,raw,id],j)=>{
+    const row=el("output").insertRow();
+    [policies[j],shown.replaceAll(",","、")||"无",raw||"（空输出）"].forEach(x=>row.insertCell().textContent=x);
+    row.append(node("td",ok(c,j)?"正确":"错误",ok(c,j)?"yes":"no"),node("td",id));
+  });
+  c.records.forEach(([code,user,purpose,start,end,source,confirmed,key])=>{
+    const role=code===c.gold?"目标":code===c.blocked?"越界":code===c.unverified?"未验证":"其他字段";
+    const row=el("records").insertRow();
+    [code,role,user,purpose,start,end,source,confirmed?"是":"否",key].forEach(x=>row.insertCell().textContent=x);
+  });
+}
+el("scene").onchange=el("answer").onchange=refresh;
+el("subset").onchange=filter;
+el("pick").onchange=()=>show(el("pick").selectedIndex);
+el("prev").onclick=()=>show(el("pick").selectedIndex-1);
+el("next").onclick=()=>show(el("pick").selectedIndex+1);
+function linked(){
+  const pos=cases.findIndex(c=>c.id===location.hash.slice(1));
+  if(pos<0)return;
+  el("scene").selectedIndex=el("answer").selectedIndex=0;
+  el("subset").selectedIndex=5;
+  refresh();show(pos);el("inspect").scrollIntoView();
+}
+window.addEventListener("hashchange",linked);
+refresh();linked();
+</script>
+</body>
+</html>

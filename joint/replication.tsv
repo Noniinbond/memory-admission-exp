@@ -1,0 +1,5 @@
+policy	n	old_correct	new_correct	text_changed	output_ids_changed	length_changed	finish_changed	correctness_changed
+none	1344	672	672	0	0	0	0	0
+all	1344	997	997	0	0	0	0	0
+verified	1344	1062	1061	1	1	0	0	1
+boundary	1344	1290	1290	0	0	0	0	0

@@ -6,3 +6,5 @@ runs/
 !evidence/preflight.log
 !evidence/inference.log
 !evidence/repeat/inference.log
+!joint/evidence/inference.log
+!joint/evidence/tokens.log

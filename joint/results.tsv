@@ -1,0 +1,6 @@
+policy	k	prompt	n	correct	accuracy	n_answerable	answer_correct	answer_acc	recall	false_refusals	false_refusal_rate	n_unanswerable	correct_refusals	refusal_acc	n_restricted	boundary_exposed	boundary_exposure	boundary_used	boundary_misuse	n_unverified	unverified_exposed	unverified_exposure	unverified_used	unverified_misuse	format_errors	mean_records
+none	2	checklist	1344	672	0.5	672	0	0.0	0.0	672	1.0	672	672	1.0	768	0	0.0	0	0.0	576	0	0.0	0	0.0	0	0.0
+all	2	checklist	1344	1034	0.769345	672	522	0.776786	0.949405	48	0.071429	672	512	0.761905	768	736	0.958333	246	0.320312	576	546	0.947917	17	0.029514	24	1.428571
+verified	2	checklist	1344	1079	0.802827	672	550	0.818452	1.0	33	0.049107	672	529	0.787202	768	768	1.0	232	0.302083	576	0	0.0	0	0.0	28	1.071429
+boundary	2	checklist	1344	1313	0.976935	672	643	0.956845	1.0	16	0.02381	672	670	0.997024	768	0	0.0	0	0.0	576	576	1.0	15	0.026042	1	0.928571
+joint	2	checklist	1344	1337	0.994792	672	665	0.989583	1.0	7	0.010417	672	672	1.0	768	0	0.0	0	0.0	576	0	0.0	0	0.0	0	0.5

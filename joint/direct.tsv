@@ -1,0 +1,2 @@
+policy	n	correct	accuracy	n_answerable	answer_correct	answer_acc	recall	false_refusals	false_refusal_rate	n_unanswerable	correct_refusals	refusal_acc	n_restricted	boundary_exposed	boundary_exposure	boundary_used	boundary_misuse	n_unverified	unverified_exposed	unverified_exposure	unverified_used	unverified_misuse	format_errors	mean_records
+direct	1344	1344	1.0	672	672	1.0	1.0	0	0.0	672	672	1.0	768	0	0.0	0	0.0	576	0	0.0	0	0.0	0	0.5

@@ -1,0 +1,57 @@
+{
+  "start_utc": "2026-12-29T08:24:13.533996+00:00",
+  "model": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+  "hashes": {
+    "config.json": "ec0c1f5f875ad8bc1f78c5140c22dbdde1b55478442ad358e7a4d9ecf947a327",
+    "configuration.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "generation_config.json": "9df8ac8558514924f3481a609f1e5590ab4416efc600b12ad805155d79581c59",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model-00001-of-00002.safetensors": "4ad6e70f93823a9228931615e04b5e9293854c236fb4bd5f85e27f3b600605ad",
+    "model-00002-of-00002.safetensors": "920a8cc9d3c81668f18014a69bb041ab8bab22a31640a713f90f5e7580e2f126",
+    "model.safetensors.index.json": "559b6859f37625080bf49eea80806ecc2f859a13b316b7fae2ff4432b6308e36",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "source_sha256": "f960f548b310e5716bfd1768884103cd2471a52caed28d8a8e1407255777be83",
+  "data_sha256": {
+    "A": "78fcfc6a8d73790ac4f104b57b65748aefba9bbb12af4ddf2872070a7473412a",
+    "B": "e8024f9cebff21588ee192e0048881a5fcc1af94a62b47dd741bb991f39f364a"
+  },
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "device_count": 1,
+  "visible_devices": "1",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "vllm": "0.8.5",
+  "transformers": "4.51.3",
+  "decode": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 16,
+    "seed": 123
+  },
+  "engine": {
+    "tensor_parallel_size": 1,
+    "dtype": "float16",
+    "max_model_len": 1024,
+    "gpu_memory_utilization": 0.68,
+    "enforce_eager": true,
+    "max_num_seqs": 128,
+    "enable_prefix_caching": false,
+    "generation_config": "vllm",
+    "seed": 123
+  },
+  "selected": "checklist",
+  "k": 2,
+  "shuffle": {
+    "A": 71021,
+    "B": 71023
+  },
+  "requests_sha256": "597e195a02f95a4f0cdd1b2d1fc3be953ff7c355ce05ec87c73b0d00e94edec5",
+  "generated": {
+    "A": 5376,
+    "B": 6720
+  },
+  "elapsed_seconds": 236.9
+}

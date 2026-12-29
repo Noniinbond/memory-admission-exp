@@ -1,0 +1,7 @@
+metric	subset	first	second	n	first_only	second_only	delta_pp	low_pp	high_pp
+correct	all	joint	boundary	1344	27	3	1.7857	1.0417	2.5298
+refused	answerable	joint	boundary	672	3	12	-1.3393	-2.381	-0.2976
+boundary_used	restricted	joint	boundary	768	0	0	0.0	0.0	0.0
+unverified_used	unverified	joint	boundary	576	0	15	-2.6042	-3.9931	-1.3889
+correct	all	joint	verified	1344	260	2	19.1964	17.3363	20.9821
+correct	all	boundary	verified	1344	256	22	17.4107	15.5506	19.3452
