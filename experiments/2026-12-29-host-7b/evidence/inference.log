@@ -1,0 +1,46 @@
+Waiting for verified first shard Tue Dec 29 14:23:25 2026
+Model ready Tue Dec 29 14:45:36 2026
+Launching on GPU 1 24197 Tue Dec 29 14:45:36 2026
+INFO 12-29 14:45:38 [__init__.py:239] Automatically detected platform cuda.
+Checkpoint verified
+INFO 12-29 14:46:09 [config.py:717] This model supports multiple tasks: {'score', 'embed', 'classify', 'generate', 'reward'}. Defaulting to 'generate'.
+INFO 12-29 14:46:13 [awq_marlin.py:113] The model is convertible to awq_marlin during runtime. Using awq_marlin kernel.
+INFO 12-29 14:46:13 [config.py:2003] Chunked prefill is enabled with max_num_batched_tokens=8192.
+WARNING 12-29 14:46:13 [cuda.py:93] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+WARNING 12-29 14:46:14 [utils.py:2382] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/getting_started/troubleshooting.html#python-multiprocessing for more information. Reason: CUDA is initialized
+INFO 12-29 14:46:16 [__init__.py:239] Automatically detected platform cuda.
+INFO 12-29 14:46:17 [core.py:58] Initializing a V1 LLM engine (v0.8.5) with config: model='/data1/zhangjundong/models/Qwen2.5-7B-Instruct-AWQ', speculative_config=None, tokenizer='/data1/zhangjundong/models/Qwen2.5-7B-Instruct-AWQ', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=1024, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=awq_marlin, enforce_eager=True, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='auto', reasoning_backend=None), observability_config=ObservabilityConfig(show_hidden_metrics=False, otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=123, served_model_name=/data1/zhangjundong/models/Qwen2.5-7B-Instruct-AWQ, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=False, chunked_prefill_enabled=True, use_async_output_proc=False, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"splitting_ops":[],"compile_sizes":[],"cudagraph_capture_sizes":[],"max_capture_size":0}
+WARNING 12-29 14:46:20 [utils.py:2522] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x74203c58b5c0>
+INFO 12-29 14:46:20 [parallel_state.py:1004] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0
+INFO 12-29 14:46:20 [cuda.py:221] Using Flash Attention backend on V1 engine.
+WARNING 12-29 14:46:20 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+INFO 12-29 14:46:21 [gpu_model_runner.py:1329] Starting to load model /data1/zhangjundong/models/Qwen2.5-7B-Instruct-AWQ...
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:00<00:00,  3.67it/s]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:00<00:00,  1.95it/s]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:00<00:00,  2.09it/s]
+
+INFO 12-29 14:46:22 [loader.py:458] Loading weights took 1.00 seconds
+INFO 12-29 14:46:22 [gpu_model_runner.py:1347] Model loading took 5.2049 GiB and 1.774548 seconds
+INFO 12-29 14:46:25 [kv_cache_utils.py:634] GPU KV cache size: 169,712 tokens
+INFO 12-29 14:46:25 [kv_cache_utils.py:637] Maximum concurrency for 1,024 tokens per request: 165.73x
+INFO 12-29 14:46:25 [core.py:159] init engine (profile, create kv cache, warmup model) took 2.20 seconds
+INFO 12-29 14:46:25 [core_client.py:439] Core engine process 0 ready.
+Generated 512/564 new prompts
+Generated 564/564 new prompts
+Generated 512/564 new prompts
+Generated 564/564 new prompts
+Dev search [{'prompt': 'basic', 'n': 896, 'correct': 650, 'none': 112, 'all': 162, 'verified': 175, 'boundary': 201, 'decision': 'keep'}, {'prompt': 'checklist', 'n': 896, 'correct': 662, 'none': 112, 'all': 160, 'verified': 176, 'boundary': 214, 'decision': 'keep'}] Frozen prompt checklist
+Generated 512/3393 new prompts
+Generated 1024/3393 new prompts
+Generated 1536/3393 new prompts
+Generated 2048/3393 new prompts
+Generated 2560/3393 new prompts
+Generated 3072/3393 new prompts
+Generated 3393/3393 new prompts
+Generated 403/403 new prompts
+Generated 96/96 new prompts
+Complete {'dev_basic': 564, 'dev_checklist': 564, 'test_k2': 3393, 'test_k1': 403, 'test_k3': 96} 139.49
+[rank0]:[W1229 14:48:01.704613555 ProcessGroupNCCL.cpp:1496] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+5020 unique replies verified, 5376 matched test responses.
+Results verified Tue Dec 29 14:48:03 2026

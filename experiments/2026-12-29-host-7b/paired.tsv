@@ -1,0 +1,5 @@
+first	second	n	first_only	second_only	delta_pp	low_pp	high_pp
+boundary	verified	1344	268	40	16.9643	14.9554	19.0476
+boundary	all	1344	295	2	21.8006	19.9405	23.7351
+verified	all	1344	77	12	4.8363	3.5714	6.1012
+all	none	1344	499	174	24.1815	22.1726	26.1161

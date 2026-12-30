@@ -1,0 +1,75 @@
+{
+  "start_utc": "2026-12-29T07:49:38.770678+00:00",
+  "model": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+  "hashes": {
+    "config.json": "ec0c1f5f875ad8bc1f78c5140c22dbdde1b55478442ad358e7a4d9ecf947a327",
+    "configuration.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "generation_config.json": "9df8ac8558514924f3481a609f1e5590ab4416efc600b12ad805155d79581c59",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model-00001-of-00002.safetensors": "4ad6e70f93823a9228931615e04b5e9293854c236fb4bd5f85e27f3b600605ad",
+    "model-00002-of-00002.safetensors": "920a8cc9d3c81668f18014a69bb041ab8bab22a31640a713f90f5e7580e2f126",
+    "model.safetensors.index.json": "559b6859f37625080bf49eea80806ecc2f859a13b316b7fae2ff4432b6308e36",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "code_sha256": "a1888a18688913ad2773b7bc7b14f7d05ff3e8ecd3ff343eeeb4ce31da3169e3",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "visible_devices": "1",
+  "device_count": 1,
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "vllm": "0.8.5",
+  "transformers": "4.51.3",
+  "decode": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 16,
+    "seed": 123
+  },
+  "engine": {
+    "tensor_parallel_size": 1,
+    "dtype": "float16",
+    "max_model_len": 1024,
+    "gpu_memory_utilization": 0.68,
+    "enforce_eager": true,
+    "max_num_seqs": 128,
+    "enable_prefix_caching": false,
+    "generation_config": "vllm",
+    "seed": 123
+  },
+  "elapsed_seconds": 106.5,
+  "dev_sha256": "552cecf81d2c4d9405cbcf369c7e282375bf1c4a19f0b71a770fae19a6834e93",
+  "test_sha256": "78fcfc6a8d73790ac4f104b57b65748aefba9bbb12af4ddf2872070a7473412a",
+  "search": [
+    {
+      "prompt": "basic",
+      "n": 896,
+      "correct": 650,
+      "none": 112,
+      "all": 162,
+      "verified": 175,
+      "boundary": 201,
+      "decision": "keep"
+    },
+    {
+      "prompt": "checklist",
+      "n": 896,
+      "correct": 662,
+      "none": 112,
+      "all": 160,
+      "verified": 176,
+      "boundary": 214,
+      "decision": "keep"
+    }
+  ],
+  "selected": "checklist",
+  "generated": {
+    "dev_basic": 564,
+    "dev_checklist": 564,
+    "test_k2": 3393,
+    "test_k1": 403,
+    "test_k3": 96
+  },
+  "responses_sha256": "fdac605b720c58f247e762e4f176583ee1661588d39102e478b7d9b39f988ec8"
+}
